@@ -137,7 +137,8 @@ def note_list(request):
             note = Note.objects.create(
                 user_id=user_id,
                 title=title.strip(),
-                body=body.strip()
+                body=body.strip(),
+                created_at=timezone.now()
             )
 
             relationships = [
