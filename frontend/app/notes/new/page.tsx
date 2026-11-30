@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "../../../lib/supabase";
 
@@ -13,6 +13,7 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export default function NewNotePage() {
   const router = useRouter();
+  const currentUserId = useRef<string | null>(null);
 
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
@@ -27,6 +28,11 @@ export default function NewNotePage() {
     let mounted = true;
 
     async function checkSession() {
+      setTitle("");
+      setBody("");
+      setSelectedTagIds([]);
+      setError("");
+      setTags([]);
       const { data, error: sessionError } = await supabase.auth.getSession();
 
       if (!mounted) return;
@@ -37,6 +43,7 @@ export default function NewNotePage() {
       }
 
       const user = data.session.user;
+      currentUserId.current = user.id;
       setDisplayName(
         user.user_metadata?.username || user.email?.split("@")[0] || "User"
       );
@@ -80,15 +87,68 @@ export default function NewNotePage() {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange(async (_event, session) => {
       if (!session) {
+        currentUserId.current = null;
+        setTitle("");
+        setBody("");
+        setTags([]);
+        setSelectedTagIds([]);
+        setError("");
         router.replace("/login");
-      } else {
-        setDisplayName(
-          session.user.user_metadata?.username ||
-            session.user.email?.split("@")[0] ||
-            "User"
-        );
+        return;
+      }
+
+      setDisplayName(
+        session.user.user_metadata?.username ||
+          session.user.email?.split("@")[0] ||
+          "User"
+      );
+
+      if (currentUserId.current === session.user.id) return;
+
+      currentUserId.current = session.user.id;
+      setTitle("");
+      setBody("");
+      setTags([]);
+      setSelectedTagIds([]);
+      setError("");
+      setLoading(true);
+
+      try {
+        if (!API_URL) {
+          throw new Error("The backend API URL is not configured.");
+        }
+
+        const response = await fetch(`${API_URL}/tags/`, {
+          headers: {
+            Authorization: `Bearer ${session.access_token}`,
+          },
+        });
+
+        const result = await response.json();
+
+        if (response.status === 401) {
+          await supabase.auth.signOut();
+          router.replace("/login");
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error(result.error || "Could not load categories.");
+        }
+
+        if (mounted && currentUserId.current === session.user.id) {
+          setTags(result);
+        }
+      } catch (err) {
+        if (mounted) {
+          setError(
+            err instanceof Error ? err.message : "Could not load categories."
+          );
+        }
+      } finally {
+        if (mounted) setLoading(false);
       }
     });
 
@@ -299,3 +359,4 @@ export default function NewNotePage() {
     </main>
   );
 }
+
