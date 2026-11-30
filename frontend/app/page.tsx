@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
@@ -285,10 +285,7 @@ export default function Home() {
   // SEARCH AND FILTER
   // ==========================================
 
-  const availableTags = [
-    "All",
-    ...Array.from(new Set(notes.flatMap((note) => note.tags || []))),
-  ];
+  const availableTags = ["All", ...tags.map((tag) => tag.name)];
 
   const filteredNotes = notes.filter((note) => {
     const searchText = search.toLowerCase();
@@ -634,7 +631,19 @@ export default function Home() {
               <button
                 key={tag}
                 type="button"
-                onClick={() => setSelectedTag(tag)}
+                onClick={() => {
+                  if (tag === "All") {
+                    setSelectedTag("All");
+                  } else {
+                    const selectedCategory = tags.find(
+                      (item) => item.name === tag
+                    );
+
+                    if (selectedCategory) {
+                      router.push(`/categories/${selectedCategory.id}`);
+                    }
+                  }
+                }}
                 className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
                   selectedTag === tag
                     ? "bg-indigo-600 text-white shadow-md"
@@ -771,6 +780,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
