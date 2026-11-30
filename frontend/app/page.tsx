@@ -709,6 +709,18 @@ export default function Home() {
                     : note.body}
                 </p>
 
+                <div className="mb-4 flex items-center gap-2 text-xs font-medium text-slate-500">
+                  <span aria-hidden="true">&#128197;</span>
+                  <span>
+                    Added{" "}
+                    {note.created_at
+                      ? new Date(note.created_at).toLocaleString(undefined, {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        })
+                      : "Date unavailable"}
+                  </span>
+                </div>
                 <div className="mb-4 flex flex-wrap gap-2 border-t border-slate-300/40 pt-4">
                   {(note.tags || []).length > 0 ? (
                     note.tags.map((tag, tagIndex) => (
