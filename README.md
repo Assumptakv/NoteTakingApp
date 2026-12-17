@@ -6,7 +6,7 @@ A web application for creating, managing, searching and organizing personal note
 
 | Item | Details |
 |---|---|
-| Module | Client Server |
+| Module |Programming with Client/Server Technology |
 | Project Number | 81 |
 | Project Title | Note-Taking App with Tags |
 | Student | Assumpta Nyirambarushimana |
