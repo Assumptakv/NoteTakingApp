@@ -55,7 +55,7 @@ const [username, setUsername] = useState("");
 
         if (data.session) {
           setMessage("Registration successful!");
-          router.push("/");
+          router.push("/dashboard");
         } else {
           setMessage(
             "Account created. Check your email to confirm your registration."
@@ -70,7 +70,7 @@ const [username, setUsername] = useState("");
         if (error) throw error;
 
         setMessage("Login successful!");
-        router.push("/");
+        router.push("/dashboard");
       }
     } catch (err) {
       setError(
@@ -101,7 +101,7 @@ const [username, setUsername] = useState("");
           </div>
 
           <h1 className="text-3xl font-extrabold tracking-wide">
-            NoteSpace
+            NoteTakingApp
           </h1>
 
           <p className="mt-2 text-sm text-white/90">
@@ -124,7 +124,7 @@ const [username, setUsername] = useState("");
             {mode === "login"
               ? "Log in to continue managing your notes."
               : mode === "register"
-                ? "Join NoteSpace and organize your ideas."
+                ? "Join NoteTakingApp and organize your ideas."
                 : "Enter your email to receive a password reset link."}
           </p>
 
@@ -276,7 +276,7 @@ const [username, setUsername] = useState("");
               {loading
                 ? "Please wait..."
                 : mode === "login"
-                  ? "Login to NoteSpace"
+                  ? "Login to NoteTakingApp"
                   : mode === "register"
                     ? "Create My Account"
                     : "Send Reset Link"}
@@ -289,7 +289,7 @@ const [username, setUsername] = useState("");
 
             {mode === "login" && (
               <p className="text-sm text-slate-600">
-                New to NoteSpace?{" "}
+                New to NoteTakingApp?{" "}
                 <button
                   type="button"
                   onClick={() => {
@@ -335,7 +335,7 @@ const [username, setUsername] = useState("");
                 }}
                 className="font-bold text-blue-600 hover:underline"
               >
-                ← Back to Login
+                â† Back to Login
               </button>
             )}
 
@@ -344,7 +344,7 @@ const [username, setUsername] = useState("");
         </div>
 
         <div className="bg-slate-50 px-5 py-4 text-center text-xs text-slate-400">
-          © 2026 NoteSpace. All rights reserved.
+          © 2026 NoteTakingApp. All rights reserved.
         </div>
 
       </div>

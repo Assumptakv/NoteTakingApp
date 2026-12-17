@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -214,7 +214,7 @@ export default function NewNotePage() {
         );
       }
 
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save the note.");
@@ -238,7 +238,7 @@ export default function NewNotePage() {
       <div className="mx-auto max-w-4xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="inline-flex items-center rounded-xl bg-gradient-to-r from-indigo-700 to-purple-700 px-4 py-2 text-2xl font-extrabold text-white shadow-md">NoteSpace</h1>
+            <h1 className="inline-flex items-center rounded-xl bg-gradient-to-r from-indigo-700 to-purple-700 px-4 py-2 text-2xl font-extrabold text-white shadow-md">NoteTakingApp</h1>
             <p className="mt-2 text-sm font-semibold text-indigo-700">
               Welcome, {displayName}
             </p>
@@ -246,7 +246,7 @@ export default function NewNotePage() {
 
           <button
             type="button"
-            onClick={() => router.push("/")}
+            onClick={() => router.push("/dashboard")}
             className="rounded-xl border border-indigo-200 bg-white px-5 py-3 text-sm font-bold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
           >
             Back to Dashboard
@@ -348,7 +348,7 @@ export default function NewNotePage() {
 
             <button
               type="button"
-              onClick={() => router.push("/")}
+              onClick={() => router.push("/dashboard")}
               className="rounded-xl border border-slate-200 bg-white px-8 py-3.5 font-bold text-slate-600 shadow-sm transition hover:bg-slate-100"
             >
               Cancel
@@ -359,4 +359,3 @@ export default function NewNotePage() {
     </main>
   );
 }
-

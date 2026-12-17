@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -223,7 +223,7 @@ export default function CategoryPageClient({ id }: { id: string }) {
       <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-10">
         <button
           type="button"
-          onClick={() => router.push("/")}
+          onClick={() => router.push("/dashboard")}
           className={`mb-6 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold ${theme.accent} shadow-sm transition hover:-translate-y-0.5 hover:shadow-md`}
         >
           <span aria-hidden="true">←</span>
@@ -281,7 +281,7 @@ export default function CategoryPageClient({ id }: { id: string }) {
 
             <button
               type="button"
-              onClick={() => router.push("/")}
+              onClick={() => router.push("/dashboard")}
               className="mt-6 rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white transition hover:bg-indigo-700"
             >
               Return to Dashboard

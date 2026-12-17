@@ -236,7 +236,7 @@ export default function NoteDetails({ id }: { id: string }) {
         throw new Error(data.error || "Could not delete note.");
       }
 
-      router.push("/");
+      router.push("/dashboard");
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Could not delete note."
@@ -251,7 +251,7 @@ export default function NoteDetails({ id }: { id: string }) {
       <div className="mx-auto w-full max-w-3xl">
 
         <button
-          onClick={() => router.push("/")}
+          onClick={() => router.push("/dashboard")}
           className="mb-6 inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium hover:bg-slate-100 sm:mb-8"
         >
           { "\u2190" } Back to My Notes
