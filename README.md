@@ -1,12 +1,16 @@
-﻿# Note-Taking App with Tags
+# NoteTakingApp – Note-Taking App with Tags
 
-A web application for creating, managing, searching and organizing personal notes using tags.
+A web-based application that helps users create, organize, search, and manage personal notes in one place. NoteTakingApp provides a simple interface for managing ideas, information, and tasks securely.
+
+## Live Application
+
+[Visit NoteTakingApp](https://notetakingapp-rw.vercel.app)
 
 ## Academic Information
 
 | Item | Details |
 |---|---|
-| Module |Programming with Client/Server Technology |
+| Module | Programming with Client/Server Technology |
 | Project Number | 81 |
 | Project Title | Note-Taking App with Tags |
 | Student | Assumpta Nyirambarushimana |
@@ -16,25 +20,38 @@ A web application for creating, managing, searching and organizing personal note
 
 ## Technologies Used
 
-- Frontend: Next.js, React, TypeScript and Tailwind CSS
-- Backend: Python, Django and Django REST Framework
-- Database: Supabase PostgreSQL
-- Authentication: Supabase Auth
-- Version Control: Git and GitHub
+- **Frontend:** Next.js, React, TypeScript and Tailwind CSS
+- **Backend:** Python, Django and Django REST Framework
+- **Database:** Supabase PostgreSQL
+- **Authentication:** Supabase Auth
+- **Version Control:** Git and GitHub
+- **Deployment:** Vercel (frontend) and Render (backend)
 
 ## Main Features
 
 - User registration and login.
-- Create, view, edit and delete notes.
-- Organize notes using tags.
+- Secure user authentication.
+- Create, view, edit and delete personal notes.
+- Organize notes using tags and categories.
 - Search notes by title or content.
 - Filter notes by tag.
 - View tag statistics.
+- Access a personalized dashboard.
+- Choose from six visual themes.
 - Keep users' notes and tags separate.
+
+## Public Pages and Navigation
+
+The application includes public pages that introduce users to the system:
+
+- **Home Page:** Introduces NoteTakingApp, explains its purpose and highlights its main features.
+- **About Us Page:** Provides information about the application.
+- **Login:** Allows existing users to access their accounts.
+- **Dashboard:** Provides authenticated users with access to their notes and application features.
 
 ## System Architecture
 
-1. Next.js provides the user interface.
+1. Next.js provides the frontend interface and handles user interactions.
 2. Django REST Framework handles API requests and application logic.
 3. Supabase PostgreSQL stores notes, tags and their relationships.
 4. Supabase Auth manages user authentication.
@@ -60,15 +77,22 @@ API requests require authentication.
 
 ## Installation and Setup
 
-### Backend
+### Prerequisites
 
-Create and activate a virtual environment:
+- Python
+- Node.js and npm
+- Git
+- A Supabase project
+
+### Backend Setup
+
+From the project root, create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
-On Windows:
+Activate it on Windows:
 
 ```powershell
 .\venv\Scripts\Activate
@@ -80,29 +104,56 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Start the backend:
+Start the Django development server:
 
 ```bash
 python manage.py runserver
 ```
 
-### Frontend
+The backend will be available at:
+
+`http://127.0.0.1:8000`
+
+### Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the Next.js development server:
+
+```bash
 npm run dev
 ```
 
-Configure the required environment variables in the appropriate `.env` files. Never publish secret keys or passwords.
+The frontend will be available at:
+
+`http://localhost:3000`
+
+### Environment Variables
+
+Configure the required environment variables in the appropriate `.env` files for the frontend and backend.
+
+Never publish secret keys, passwords or private credentials.
 
 ## Testing
 
-The API can be tested using Postman or cURL. Example tests include:
+The API can be tested using Postman or cURL.
+
+Example tests include:
 
 - Retrieving notes with a valid authentication token.
 - Submitting invalid note data and checking the validation response.
 - Creating a duplicate tag and checking that the API rejects it.
+- Verifying that users can only access their own notes and tags.
 
 ## How Saving a Note Works
 
@@ -114,6 +165,8 @@ The API can be tested using Postman or cURL. Example tests include:
 
 ## Author
 
-**Assumpta Nyirambarushimana**  
-University of Rwanda – College of Business and Economics  
+**Assumpta Nyirambarushimana**
+
+University of Rwanda – College of Business and Economics
+
 Registration Number: 223016189
