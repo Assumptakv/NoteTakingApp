@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 
 const features = [
   {
@@ -35,8 +35,6 @@ export default function HomePage() {
           <div className="hidden items-center gap-7 text-sm font-semibold md:flex">
             <Link href="/" className="text-indigo-700">Home</Link>
             <Link href="/about" className="hover:text-indigo-700">About Us</Link>
-            <Link href="/contact" className="hover:text-indigo-700">Contact Us</Link>
-            <Link href="/feedback" className="hover:text-indigo-700">Feedback</Link>
           </div>
 
           <Link
